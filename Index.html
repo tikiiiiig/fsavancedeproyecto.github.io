@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El brother – Perfumería de Autor</title>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <!-- React -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      function Navbar({ cartCount }) {
+        return (
+          <nav>
+            <div className="logo">El brother</div>
+            <ul>
+              <li
+                style={{ cursor: 'pointer' }}
+                onClick={() =>
+                  document
+                    .getElementById('catalog')
+                    .scrollIntoView({ behavior: 'smooth' })
+                }
+              >
+                Perfumes
+              </li>
+              <li
+                style={{ cursor: 'pointer' }}
+                onClick={() =>
+                  document
+                    .getElementById('builder')
+                    .scrollIntoView({ behavior: 'smooth' })
+                }
+              >
+                Crea el tuyo
+              </li>
+              <li>
+                <div className="container-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="icon-cart">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                  </svg>
+                  Carrito ({cartCount})
+                </div>
+              </li>
+            </ul>
+          </nav>
+        );
+      }
+
+      function Hero() {
+        return (
+          <section className="hero">
+            <h1>Diseña tu propia esencia</h1>
+            <p>Perfumería de autor. Personal. Mamoncita.</p>
+            <button
+              onClick={() =>
+                document
+                  .getElementById('catalog')
+                  .scrollIntoView({ behavior: 'smooth' })
+              }
+            >
+              Ver catálogo
+            </button>
+          </section>
+        );
+      }
+
+      function Carousel3D({ perfumes, selectedIndex, onSelectPerfume }) {
+        const quantity = perfumes.length;
+
+        return (
+          <div className="banner">
+            <div 
+              className="slider" 
+              style={{ 
+                '--quantity': quantity,
+                transform: `perspective(1000px) rotateY(${-selectedIndex * (360 / quantity)}deg)`
+              }}
+            >
+              {perfumes.map((perfume, index) => (
+                <div
+                  key={index}
+                  className={`item ${selectedIndex === index ? 'active' : ''}`}
+                  style={{ '--position': index + 1 }}
+                  onClick={() => onSelectPerfume(index)}
+                >
+                  <img src={perfume.image} alt={perfume.name} />
+                </div>
+              ))}
+            </div>
+
+
+            <div className="perfume-info">
+              <h2>{perfumes[selectedIndex].name}</h2>
+              <p className="perfume-price">{perfumes[selectedIndex].price}</p>
+              <p className="perfume-description">{perfumes[selectedIndex].description}</p>
+              <button className="buy-button">Comprar ahora</button>
+            </div>
+
+            <div className="carousel-nav">
+              {perfumes.map((perfume, index) => (
+                <div
+                  key={index}
+                  className={`nav-item ${selectedIndex === index ? 'active' : ''}`}
+                  onClick={() => onSelectPerfume(index)}
+                >
+                  <img src={perfume.image} alt={perfume.name} />
+                  <span>{perfume.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      }
+
+      function Catalog({ addToCart }) {
+        const perfumes = [
+          { 
+            name: 'Noir Essence', 
+            price: '$2,500', 
+            image: 'https://arabicparfums.com/cdn/shop/files/16568_1200x600_crop_center.jpg?v=1765795920',
+            description: 'Una fragancia misteriosa y sofisticada con notas oscuras y sensuales.'
+          },
+          { 
+            name: 'Garden Paradise', 
+            price: '$2,100', 
+            image: 'https://resources.sanborns.com.mx/imagenes-sanborns-ii/1200/8435415091275_7.jpg?scale=500&qlty=75',
+            description: 'Frescura floral que evoca un jardín en primavera.'
+          },
+          { 
+            name: 'Aqua di Gerardo', 
+            price: '$2,800', 
+            image: 'https://disfragancias.com/cdn/shop/files/gio_2.png?v=1725722907',
+            description: 'Notas acuáticas y cítricas para una sensación refrescante.'
+          },
+          { 
+            name: 'Forever Wisconsin', 
+            price: '$2,400', 
+            image: 'https://static.promodescuentos.com/threads/raw/N12oT/932992_1/re/1024x1024/qt/60/932992_1.jpg',
+            description: 'Elegancia atemporal con toques amaderados y especiados.'
+          },
+          { 
+            name: 'Christian Dior', 
+            price: '$3,200', 
+            image: 'https://www.dior.com/dw/image/v2/BGXS_PRD/on/demandware.static/-/Library-Sites-DiorSharedLibrary/default/dwf80880b6/images/beauty/01-FRAGRANCES/2025/PDP-REVAMP/SAUVAGE/Y0785220/POSTER_DIOR_SAUVAGE_CAPSULE_EDP_VA_916.jpg?sw=800',
+            description: 'Lujo y distinción en cada gota de esta fragancia exclusiva.'
+          },
+        ];
+
+        const [selectedIndex, setSelectedIndex] = useState(0);
+
+        const handleSelectPerfume = (index) => {
+          setSelectedIndex(index);
+        };
+
+        const handleAddToCart = () => {
+          addToCart(perfumes[selectedIndex]);
+          alert(`${perfumes[selectedIndex].name} agregado al carrito`);
+        };
+
+        return (
+          <section className="catalog" id="catalog">
+            <h2>Perfumes de Autor</h2>
+            <Carousel3D 
+              perfumes={perfumes} 
+              selectedIndex={selectedIndex}
+              onSelectPerfume={handleSelectPerfume}
+            />
+            
+            <div className="add-to-cart-section">
+              <button onClick={handleAddToCart} className="add-cart-btn">
+                Agregar al carrito
+              </button>
+            </div>
+          </section>
+        );
+      }
+
+      function Builder({ addToCart }) {
+        const [top, setTop] = useState('');
+        const [middle, setMiddle] = useState('');
+        const [base, setBase] = useState('');
+
+        const perfumeName = `${top || '—'} · ${middle || '—'} · ${base || '—'}`;
+
+        return (
+          <section className="builder" id="builder">
+            <h2>Crea tu perfume</h2>
+
+            <div className="row">
+              <select value={top} onChange={(e) => setTop(e.target.value)}>
+                <option value="">Nota de salida</option>
+                <option>Cítricos</option>
+                <option>Bergamota</option>
+                <option>Manzana</option>
+              </select>
+
+              <select
+                value={middle}
+                onChange={(e) => setMiddle(e.target.value)}
+              >
+                <option value="">Nota corazón</option>
+                <option>Rosa</option>
+                <option>Lavanda</option>
+                <option>Jazmín</option>
+              </select>
+
+              <select value={base} onChange={(e) => setBase(e.target.value)}>
+                <option value="">Nota fondo</option>
+                <option>Vainilla</option>
+                <option>Ámbar</option>
+                <option>Tarjeta de crédito</option>
+              </select>
+            </div>
+
+            <div className="result">
+              {top || middle || base
+                ? perfumeName
+                : 'Tu esencia aparecerá aquí'}
+            </div>
+
+            <button
+              onClick={() => {
+                if (!top || !middle || !base) {
+                  alert('Selecciona todas las notas');
+                  return;
+                }
+
+                addToCart({
+                  name: perfumeName,
+                  price: '$2,700',
+                });
+
+                alert('Perfume agregado al carrito');
+
+                setTop('');
+                setMiddle('');
+                setBase('');
+              }}
+            >
+              Agregar al carrito
+            </button>
+          </section>
+        );
+      }
+
+      function App() {
+        const [cart, setCart] = useState([]);
+
+        function addToCart(perfume) {
+          setCart([...cart, perfume]);
+        }
+
+        return (
+          <>
+            <Navbar cartCount={cart.length} />
+            <Hero />
+            <Catalog addToCart={addToCart} />
+            <Builder addToCart={addToCart} />
+            <footer>© 2026 El brother · Perfumería de Autor</footer>
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
